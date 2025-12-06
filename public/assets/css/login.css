@@ -1,0 +1,254 @@
+body.auth-page-magenta {
+    background: #f8f9fa; /* Nền sáng nhẹ cho cả trang */
+    font-family: "Inter", sans-serif; /* Font theo yêu cầu, mượt mà */
+}
+
+/* Container chính 2 cột */
+.auth-container {
+    display: flex;
+    min-height: 100vh;
+    width: 100%;
+}
+
+/* 1. CỘT HÌNH ẢNH (BÊN TRÁI) - Ảnh full làm background, text overlay trên */
+.auth-image {
+    flex-basis: 55%; /* Ảnh chiếm 55% */
+    position: relative; /* Để overlay text absolute */
+    background-image: url("/login_logout/img/h1.png"); /* Ảnh full làm background */
+    background-size: cover; /* Full size, cover toàn bộ cột */
+    background-position: center; /* Center ảnh */
+    background-repeat: no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden; /* Bo góc nếu cần cho toàn bộ cột */
+}
+
+/* Overlay text bên trái - Text trên ảnh, semi-transparent cho readability */
+.auth-text-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+    padding: 5rem 3rem 2rem; /* Padding cho text ở trên */
+    box-sizing: border-box;
+    z-index: 2;
+    background: rgba(
+        0,
+        0,
+        0,
+        0.4
+    ); /* Semi-transparent black overlay để chữ dễ đọc trên ảnh, thay vì pink */
+}
+
+.text-content {
+    flex: 1;
+    max-width: 400px;
+    color: white;
+    text-align: left;
+    z-index: 3;
+}
+
+.text-content h2 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    line-height: 1.2;
+}
+
+.text-content ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.text-content li {
+    font-size: 1.1rem;
+    margin-bottom: 1rem;
+    position: relative;
+    padding-left: 1.5rem;
+}
+
+.text-content li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: #fff;
+    font-weight: bold;
+}
+
+/* 2. CỘT FORM (BÊN PHẢI) - Nền trắng/sáng, bo góc */
+.auth-form-side {
+    flex-basis: 45%; /* Form chiếm 45% */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    background: #fff; /* Nền trắng như ảnh */
+}
+
+/* Logo "Freelance" trên trang login */
+.auth-logo {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+.auth-logo h1 a {
+    color: #b95208; /* Màu cam gốc */
+    font-size: 2.5rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+/* Hộp form chính (trắng/sáng, bo góc 20px) */
+.form-box {
+    width: 100%;
+    max-width: 400px;
+    background: #fff; /* Nền trắng */
+    padding: 2.5rem;
+    border-radius: 20px; /* Bo góc như ảnh */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1); /* Shadow nhẹ */
+    color: #333; /* Chữ tối */
+}
+
+/* Section title (Đăng nhập vào tài khoản của bạn) */
+.section-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    color: #333;
+    text-align: center;
+}
+
+/* Auth section (login/register) */
+.auth-section {
+    transition: opacity 0.3s ease;
+}
+.auth-section.active {
+    opacity: 1;
+}
+
+/* Nhóm (icon + input + label) */
+.input-group {
+    position: relative;
+    margin-bottom: 2rem; /* Khoảng cách giữa các input */
+}
+
+.input-group i {
+    position: absolute;
+    top: 14px;
+    left: 15px;
+    color: #888;
+    font-size: 1.1rem;
+}
+
+.input-group input {
+    width: 84%;
+    padding: 1rem 1rem 1rem 3.5rem; /* Lề cho icon */
+    background: #f8f9fa; /* Nền xám nhạt */
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    color: #333;
+    font-size: 1rem;
+    font-family: "Inter", sans-serif;
+}
+.input-group input:focus {
+    outline: none;
+    border-color: #8cabc9; /* Border magenta khi focus */
+    box-shadow: 0 0 0 2px rgba(199, 21, 133, 0.2);
+}
+
+/* Hiệu ứng Floating Label */
+.input-group label {
+    position: absolute;
+    top: 15px;
+    left: 3.5rem; /* Phải khớp với padding-left của input */
+    color: #888;
+    transition: all 0.3s ease;
+    pointer-events: none; /* Cho phép click xuyên qua */
+}
+
+/* Khi input được focus HOẶC có chữ bên trong */
+.input-group input:focus + label,
+.input-group input:not(:placeholder-shown) + label {
+    top: -10px;
+    left: 3.2rem;
+    font-size: 0.8rem;
+    background: #fff; /* Nền phải khớp với .form-box */
+    padding: 0 5px;
+    color: #8cabc9; /* Màu khi active */
+}
+
+/* Nút Submit */
+.form-btn {
+    width: 102.5%;
+    padding: 1rem;
+    background: #8cabc9; /* nền */
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+.form-btn:hover {
+    background: #db7093; /* Magenta đậm hơn khi hover */
+    box-shadow: 0 5px 15px rgba(199, 21, 133, 0.3);
+}
+
+/* Switch link (Bạn chưa có tài khoản? Đăng ký) */
+.switch-link {
+    text-align: center;
+    margin-top: 1.5rem;
+}
+.switch-link p {
+    font-size: 0.95rem;
+    color: #666;
+}
+.switch-link a {
+    color: #8cabc9;
+    font-weight: 600;
+    text-decoration: none;
+}
+.switch-link a:hover {
+    text-decoration: underline;
+}
+
+/* Text hướng dẫn bên dưới form (font Inter, như ảnh) */
+.auth-help-text {
+    margin-top: 1.5rem;
+    text-align: center;
+    font-size: 0.9rem;
+    color: #666;
+    line-height: 1.5;
+}
+.auth-help-text a {
+    color: #8cabc9;
+    text-decoration: none;
+    font-weight: 600;
+}
+.auth-help-text a:hover {
+    text-decoration: underline;
+}
+
+/* Ẩn cột ảnh trên điện thoại */
+@media (max-width: 850px) {
+    .auth-image {
+        display: none; /* Ẩn ảnh bên trái */
+    }
+    .auth-form-side {
+        flex-basis: 100%; /* Form chiếm toàn bộ */
+    }
+    .auth-text-overlay h2 {
+        font-size: 2rem;
+    }
+    .section-title {
+        font-size: 1.3rem;
+    }
+}

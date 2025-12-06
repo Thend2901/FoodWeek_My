@@ -1,0 +1,1398 @@
+/* ===============================================
+   CSS CHO TRANG INDEX - PHONG CÁCH HIỆN ĐẠI
+   =============================================== */
+
+/* === 1. RESET & GLOBAL === */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI",
+        sans-serif;
+    background: #ffe5cf;
+    color: #2c3e50;
+    line-height: 1.6;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* === 2. HEADER HIỆN ĐẠI === */
+.site-header {
+    background: rgba(255, 255, 255, 0.98);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.08);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    transition: all 0.3s ease;
+    width: 100%;
+}
+
+.header-main {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem 5%;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+/* Logo với gradient */
+.header-logo h1 {
+    font-size: 2rem;
+    font-weight: 900;
+    margin: 0;
+    letter-spacing: -1px;
+}
+
+.header-logo h1 a {
+    text-decoration: none;
+    background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* XÓA THANH TÌM KIẾM */
+.search-container {
+    display: none;
+}
+
+/* Auth buttons */
+.auth-buttons {
+    border: none;
+    overflow: visible;
+    gap: 1rem;
+    margin-left: 0;
+}
+
+.auth-buttons .trial {
+    background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);
+    color: white;
+    padding: 0.8rem 1.8rem;
+    border-radius: 50px;
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(255, 107, 53, 0.3);
+    border: none;
+}
+
+.auth-buttons .trial:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(255, 107, 53, 0.4);
+    opacity: 1;
+}
+
+.auth-buttons .trial i {
+    font-size: 1.1rem;
+    color: white;
+    border: none;
+    border-radius: 0;
+    padding: 0;
+    display: inline-block;
+}
+
+/* Main nav */
+.main-nav {
+    display: flex;
+    justify-content: center;
+    gap: 3rem;
+    padding: 1rem 5%;
+    background: white;
+    border-bottom: 1px solid #eee;
+    transition: all 0.3s ease-in-out;
+    overflow: hidden;
+}
+
+.main-nav a {
+    color: #2c3e50;
+    font-weight: 600;
+    text-decoration: none;
+    text-transform: uppercase;
+    font-size: 0.95rem;
+    position: relative;
+    padding: 0.5rem 0;
+    transition: color 0.3s ease;
+}
+
+.main-nav a::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 3px;
+    background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);
+    transition: width 0.3s ease;
+}
+
+.main-nav a:hover {
+    color: #ff6b35;
+}
+
+.main-nav a:hover::after {
+    width: 100%;
+}
+
+/* Header khi cuộn */
+.site-header.scrolled .main-nav {
+    height: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+    opacity: 0;
+    border-bottom: none;
+}
+
+.site-header.scrolled .header-main {
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+}
+
+/* === 3. BANNER GIA ĐÌNH (GIỮ NGUYÊN PHẦN MỜ) === */
+.family-banner {
+    background-size: cover;
+    background-position: center center;
+    min-height: 450px;
+    padding: 4rem 2rem;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.family-banner::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(
+        circle at 30% 50%,
+        rgba(255, 255, 255, 0.1) 0%,
+        transparent 50%
+    );
+    pointer-events: none;
+}
+
+.hero-text2 {
+    position: relative;
+    z-index: 2;
+    background-color: rgba(255, 255, 255, 0.4);
+    backdrop-filter: blur(8px);
+    padding: 2rem;
+    border-radius: 1rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    max-width: 45%;
+    margin-left: 5%;
+    color: #492206;
+}
+
+.hero-text2 h2 {
+    font-size: 2.5rem;
+    font-weight: 900;
+    background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 1.5rem;
+    line-height: 1.2;
+}
+
+.hero-text2 p {
+    font-size: 1.1rem;
+    color: #5c2d1f;
+    line-height: 1.8;
+}
+
+/* === 4. ABOUT US === */
+.about-us {
+    padding: 2rem 1rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.about-box {
+    background-color: rgba(255, 245, 248, 0.95);
+    backdrop-filter: blur(10px);
+    border: 1px solid #ffcddc;
+    border-radius: 20px;
+    padding: 2.5rem 3rem;
+    max-width: 900px;
+    text-align: center;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s ease;
+}
+
+.about-box:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.12);
+}
+
+.about-box h3 {
+    font-size: 2rem;
+    color: #e83e8c;
+    margin-top: 0;
+    margin-bottom: 1.5rem;
+    font-weight: 800;
+}
+
+.about-box p {
+    font-size: 1.1rem;
+    color: #555;
+    line-height: 1.8;
+}
+
+/* === 5. HERO SECTIONS CŨ (GIỮ NGUYÊN PHẦN MỜ) === */
+.hero {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 3rem 5rem;
+    overflow: hidden;
+}
+
+.hero-text {
+    position: relative;
+    z-index: 2;
+    background-color: rgba(255, 255, 255, 0.4);
+    backdrop-filter: blur(8px);
+    padding: 2rem;
+    border-radius: 1rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    max-width: 45%;
+    left: 35px;
+}
+
+.hero-text h2 {
+    font-size: 2rem;
+    color: #b95208;
+    margin-bottom: 1rem;
+    font-weight: 800;
+}
+
+.hero-text p {
+    color: #5c2d1f;
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+}
+
+.pizza-side {
+    position: absolute;
+    bottom: 118px;
+    left: 11%;
+    transform: translateX(-50%);
+    opacity: 0.9;
+    z-index: 0;
+}
+
+.pizza-side img {
+    width: 250px;
+    height: auto;
+}
+
+.hero-img img {
+    width: 500px;
+    height: auto;
+    border-radius: 1rem;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+    transition: transform 0.3s ease;
+}
+
+.hero-img img:hover {
+    transform: scale(1.05);
+}
+
+.explore-btn {
+    background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);
+    color: white;
+    border: none;
+    padding: 1rem 2.5rem;
+    font-size: 1rem;
+    border-radius: 50px;
+    cursor: pointer;
+    font-weight: 700;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 25px rgba(255, 107, 53, 0.3);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.explore-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 35px rgba(255, 107, 53, 0.4);
+}
+
+/* === 6. RECIPE SUGGESTIONS === */
+.recipe-suggestions {
+    padding: 3rem 2%;
+    text-align: center;
+    background: white;
+    margin: 3rem 0;
+    border-radius: 30px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+}
+
+.recipe-suggestions h2 {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: #2c3e50;
+    margin-bottom: 2.5rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.8rem;
+}
+
+.recipe-suggestions h2 i {
+    color: #ff6b35;
+    font-size: 2rem;
+    transition: transform 0.3s ease;
+}
+
+.recipe-suggestions h2:hover i {
+    transform: translateX(5px);
+}
+
+.recipe-cards-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.recipe-card {
+    display: block;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+    text-decoration: none;
+    color: #333;
+    flex-basis: 300px;
+    flex-grow: 1;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    cursor: pointer;
+}
+
+.recipe-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+}
+
+.recipe-card-img-wrapper {
+    position: relative;
+    width: 100%;
+    height: 200px;
+    overflow: hidden;
+}
+
+.recipe-card-img-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s ease;
+}
+
+.recipe-card:hover .recipe-card-img-wrapper img {
+    transform: scale(1.1);
+}
+
+.heart-icon {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.2rem;
+    color: #ff6b6b;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.heart-icon:hover {
+    color: white;
+    background: #ff6b6b;
+    transform: scale(1.1);
+}
+
+.heart-icon.active {
+    color: white;
+    background: #ff6b6b;
+}
+
+.recipe-card .recipe-category {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #ff6b35;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-top: 1.5rem;
+    margin-bottom: 0.5rem;
+    padding: 0 1rem;
+    text-align: left;
+}
+
+.recipe-card h3 {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #2c3e50;
+    margin-bottom: 1rem;
+    padding: 0 1rem;
+    text-align: left;
+    line-height: 1.3;
+}
+
+.recipe-card .recipe-rating {
+    display: flex;
+    align-items: center;
+    padding: 0 1rem 1.5rem;
+    text-align: left;
+}
+
+.recipe-card .recipe-rating .star {
+    display: inline-block;
+    width: 18px;
+    height: 18px;
+    background-size: cover;
+    margin-right: 2px;
+}
+
+.recipe-card .recipe-rating .star.filled {
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%23FFC107" stroke="%23FFC107" stroke-width="0"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>');
+}
+
+.recipe-card .recipe-rating .star.half-filled {
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="url(%23half)" stroke="%23FFC107" stroke-width="0"><defs><linearGradient id="half"><stop offset="50%" stop-color="%23FFC107"/><stop offset="50%" stop-color="%23D8D8D8"/></linearGradient></defs><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>');
+}
+
+.recipe-card .recipe-rating .star.empty {
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%23D8D8D8" stroke="%23D8D8D8" stroke-width="0"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>');
+}
+
+.recipe-card .recipe-rating span:last-child {
+    font-size: 0.9rem;
+    color: #777;
+    margin-left: 0.5rem;
+}
+
+/* === 7. FEATURED ARTICLE BANNER === */
+.featured-article-banner-html {
+    width: 100%;
+    height: 400px;
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 3rem 0;
+    display: flex;
+    align-items: center;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+}
+
+.featured-article-banner-html img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 1;
+}
+
+.banner-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        to right,
+        rgba(0, 0, 0, 0.6) 35%,
+        rgba(0, 0, 0, 0.1) 65%,
+        transparent 100%
+    );
+    z-index: 2;
+}
+
+.featured-article-banner-html .banner-content {
+    position: relative;
+    z-index: 3;
+    color: #fff;
+    max-width: 500px;
+    text-align: left;
+    padding-left: 5%;
+    padding-right: 2%;
+}
+
+.featured-article-banner-html .banner-category {
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #f0f0f0;
+    margin-bottom: 0.5rem;
+}
+
+.featured-article-banner-html .banner-content h2 {
+    font-size: 2.5rem;
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 1rem;
+}
+
+.featured-article-banner-html .banner-description {
+    font-size: 1rem;
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+    color: #eee;
+}
+
+.featured-article-banner-html .read-more-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);
+    color: #fff;
+    padding: 0.8rem 1.5rem;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 20px rgba(255, 107, 53, 0.4);
+}
+
+.featured-article-banner-html .read-more-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 30px rgba(255, 107, 53, 0.5);
+}
+
+/* === 8. MAIN CONTENT AREA === */
+.main-content-area {
+    display: flex;
+    justify-content: space-between;
+    padding: 3rem 3%;
+    gap: 2.5rem;
+    max-width: 1400px;
+    margin: 0 auto;
+    background: transparent;
+}
+
+.content-left {
+    flex: 1;
+    min-width: 0;
+}
+
+.sidebar-welcome {
+    flex-basis: 320px;
+    flex-shrink: 0;
+}
+
+.sidebar-widget {
+    background: white;
+    border-radius: 20px;
+    padding: 2rem;
+    text-align: left;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s ease;
+}
+
+.sidebar-widget:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+}
+
+.sidebar-widget img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-bottom: 1.5rem;
+}
+
+.sidebar-widget h4 {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: #2c3e50;
+    margin-bottom: 1rem;
+}
+
+.sidebar-widget p {
+    font-size: 1rem;
+    color: #555;
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+}
+
+.sidebar-link {
+    color: #ff6b35;
+    font-weight: 700;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    transition: all 0.3s ease;
+}
+
+.sidebar-link i {
+    transition: transform 0.3s ease;
+}
+
+.sidebar-link:hover {
+    color: #f7931e;
+}
+
+.sidebar-link:hover i {
+    transform: translateX(4px);
+}
+
+/* === 9. FOOTER === */
+footer {
+    background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+    color: white;
+    text-align: center;
+    padding: 2rem;
+    margin-top: 4rem;
+    border-radius: 30px 30px 0 0;
+}
+
+/* === 10. RESPONSIVE === */
+@media (max-width: 1024px) {
+    .main-content-area {
+        flex-direction: column;
+    }
+
+    .sidebar-welcome {
+        flex-basis: auto;
+        width: 100%;
+    }
+
+    .hero {
+        flex-direction: column;
+        padding: 2rem;
+    }
+
+    .hero-text {
+        max-width: 100%;
+        left: 0;
+        margin-bottom: 2rem;
+    }
+
+    .pizza-side {
+        display: none;
+    }
+}
+
+@media (max-width: 768px) {
+    .header-main {
+        flex-wrap: wrap;
+        gap: 1rem;
+        padding: 1rem 3%;
+    }
+
+    .header-logo h1 {
+        font-size: 1.5rem;
+    }
+
+    .main-nav {
+        flex-wrap: wrap;
+        gap: 1.5rem;
+        padding: 0.8rem 3%;
+    }
+
+    .main-nav a {
+        font-size: 0.85rem;
+    }
+
+    .family-banner {
+        min-height: 300px;
+        align-items: flex-end;
+        text-align: center;
+    }
+
+    .hero-text2 {
+        max-width: 100%;
+        margin-left: 0;
+        padding: 1.5rem;
+    }
+
+    .hero-text2 h2 {
+        font-size: 1.8rem;
+    }
+
+    .about-box {
+        padding: 2rem;
+    }
+
+    .about-box h3 {
+        font-size: 1.5rem;
+    }
+
+    .recipe-suggestions h2 {
+        font-size: 2rem;
+        margin-bottom: 2rem;
+    }
+
+    .recipe-cards-container {
+        flex-direction: column;
+        align-items: center;
+        gap: 1.5rem;
+    }
+
+    .recipe-card {
+        flex-basis: 90%;
+        max-width: 350px;
+    }
+
+    .featured-article-banner-html {
+        height: 300px;
+        margin: 2rem 0;
+        align-items: flex-end;
+    }
+
+    .featured-article-banner-html .banner-content {
+        max-width: 100%;
+        padding-bottom: 1.5rem;
+        padding-left: 5%;
+        padding-right: 5%;
+    }
+
+    .featured-article-banner-html .banner-content h2 {
+        font-size: 2rem;
+    }
+
+    .hero-img img {
+        width: 100%;
+        max-width: 400px;
+    }
+}
+
+@media (max-width: 480px) {
+    .auth-buttons .trial {
+        padding: 0.7rem 1.4rem;
+        font-size: 0.9rem;
+    }
+
+    .hero-text2 h2 {
+        font-size: 1.5rem;
+    }
+
+    .about-box h3 {
+        font-size: 1.3rem;
+    }
+
+    .recipe-suggestions h2 {
+        font-size: 1.6rem;
+    }
+}
+
+/* === GIỎ HÀNG YÊU THÍCH INDEX === */
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.cart-icon {
+    position: relative;
+    cursor: pointer;
+    padding: 0.5rem;
+    transition: all 0.3s ease;
+}
+
+.cart-icon:hover {
+    transform: scale(1.1);
+}
+
+.cart-icon i {
+    font-size: 1.5rem;
+    color: #ff6b35;
+}
+
+.cart-badge {
+    position: absolute;
+    top: 0;
+    right: 0;
+    background: #ff6b35;
+    color: white;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    font-size: 0.7rem;
+    font-weight: 700;
+    display: none;
+    align-items: center;
+    justify-content: center;
+}
+
+.user-dropdown {
+    position: relative;
+}
+
+.user-btn {
+    background: transparent;
+    border: 2px solid #f0f0f0;
+    padding: 0.7rem 1.2rem;
+    border-radius: 50px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    font-weight: 600;
+    color: #2c3e50;
+    transition: all 0.3s ease;
+    font-family: "Be Vietnam Pro", sans-serif;
+}
+
+.user-btn:hover {
+    border-color: #ff6b35;
+    background: rgba(255, 107, 53, 0.05);
+}
+
+.user-menu {
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+    min-width: 220px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: all 0.3s ease;
+    z-index: 100;
+    overflow: hidden;
+}
+
+.user-menu.active {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.user-menu a {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 1rem 1.5rem;
+    color: #2c3e50;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    font-weight: 500;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.user-menu a:last-child {
+    border-bottom: none;
+}
+
+.user-menu a:hover {
+    background: rgba(255, 107, 53, 0.05);
+    color: #ff6b35;
+    padding-left: 2rem;
+}
+
+.cart-sidebar {
+    position: fixed;
+    top: 0;
+    right: -450px;
+    width: 450px;
+    height: 100vh;
+    background: white;
+    box-shadow: -5px 0 30px rgba(0, 0, 0, 0.2);
+    z-index: 2000;
+    transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    flex-direction: column;
+}
+
+.cart-sidebar.active {
+    right: 0;
+}
+
+.cart-header {
+    background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);
+    color: white;
+    padding: 1.5rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.cart-header h3 {
+    font-size: 1.5rem;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+}
+
+.close-cart {
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    color: white;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+}
+
+.close-cart:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: rotate(90deg);
+}
+
+.cart-content {
+    flex: 1;
+    overflow-y: auto;
+    padding: 1.5rem;
+}
+
+.empty-cart {
+    text-align: center;
+    padding: 4rem 2rem;
+    color: #999;
+}
+
+.empty-cart i {
+    font-size: 4rem;
+    color: #ffcccb;
+    margin-bottom: 1rem;
+}
+
+.cart-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+    background: #f8f9fa;
+    border-radius: 12px;
+    margin-bottom: 1rem;
+    transition: all 0.3s ease;
+}
+
+.cart-item:hover {
+    background: #f0f0f0;
+    transform: translateX(-5px);
+}
+
+.cart-item img {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.cart-item-info {
+    flex: 1;
+}
+
+.cart-item-info h4 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #2c3e50;
+    margin-bottom: 0.3rem;
+}
+
+.cart-item-category {
+    font-size: 0.8rem;
+    color: #ff6b35;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.remove-item-btn {
+    background: #ff6b6b;
+    border: none;
+    color: white;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.remove-item-btn:hover {
+    background: #ff4757;
+    transform: scale(1.1);
+}
+
+.cart-footer {
+    padding: 1.5rem 2rem;
+    border-top: 2px solid #f0f0f0;
+}
+
+.clear-cart-btn {
+    width: 100%;
+    background: linear-gradient(135deg, #ff6b6b 0%, #ff4757 100%);
+    color: white;
+    border: none;
+    padding: 1rem;
+    border-radius: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.7rem;
+}
+
+.clear-cart-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 20px rgba(255, 107, 107, 0.4);
+}
+
+.cart-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 1500;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+}
+
+.cart-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.cart-notification {
+    position: fixed;
+    bottom: -100px;
+    right: 30px;
+    background: white;
+    padding: 1.2rem 2rem;
+    border-radius: 16px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    z-index: 3000;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    border-left: 5px solid #4caf50;
+}
+
+.cart-notification.show {
+    bottom: 30px;
+}
+
+.cart-notification.remove {
+    border-left-color: #ff6b6b;
+}
+
+.cart-notification i {
+    font-size: 1.5rem;
+    color: #4caf50;
+}
+
+.cart-notification.remove i {
+    color: #ff6b6b;
+}
+
+.cart-notification span {
+    font-weight: 600;
+    color: #2c3e50;
+    font-size: 1rem;
+}
+
+.heart-icon.liked {
+    background: #ff6b6b !important;
+    color: white !important;
+    animation: heartBeat 0.5s ease;
+}
+
+@keyframes heartBeat {
+    0%,
+    100% {
+        transform: scale(1);
+    }
+    25% {
+        transform: scale(1.3);
+    }
+    50% {
+        transform: scale(1.1);
+    }
+    75% {
+        transform: scale(1.2);
+    }
+}
+
+/* === THÊM VÀO CUỐI FILE index1.css === */
+
+/* Auth buttons container */
+.auth-buttons {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    border: none;
+    overflow: visible;
+    margin-left: auto;
+}
+
+/* Nút đăng nhập khi chưa login */
+.auth-buttons .trial {
+    background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);
+    color: white;
+    padding: 0.8rem 1.8rem;
+    border-radius: 50px;
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(255, 107, 53, 0.3);
+    border: none;
+}
+
+.auth-buttons .trial:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(255, 107, 53, 0.4);
+}
+
+.auth-buttons .trial i {
+    font-size: 1.1rem;
+    color: white;
+}
+
+/* === PHẦN ĐÃ ĐĂNG NHẬP === */
+
+/* Icon giỏ hàng yêu thích */
+.auth-buttons .cart-icon {
+    position: relative;
+    cursor: pointer;
+    padding: 0.5rem;
+    transition: all 0.3s ease;
+}
+
+.auth-buttons .cart-icon:hover {
+    transform: scale(1.1);
+}
+
+.auth-buttons .cart-icon i {
+    font-size: 1.8rem;
+    color: #ff6b35;
+}
+
+.auth-buttons .cart-badge {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background: #ff6b35;
+    color: white;
+    min-width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    font-size: 0.75rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 6px;
+    box-shadow: 0 2px 8px rgba(255, 107, 53, 0.4);
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%,
+    100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.1);
+    }
+}
+
+/* User dropdown */
+.user-dropdown {
+    position: relative;
+}
+
+.user-btn {
+    background: white;
+    border: 2px solid #f0f0f0;
+    padding: 0.7rem 1.5rem;
+    border-radius: 50px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    font-weight: 600;
+    color: #2c3e50;
+    transition: all 0.3s ease;
+    font-family: "Be Vietnam Pro", sans-serif;
+    font-size: 0.95rem;
+}
+
+.user-btn:hover {
+    border-color: #ff6b35;
+    background: rgba(255, 107, 53, 0.05);
+    transform: translateY(-2px);
+}
+
+.user-btn i:first-child {
+    font-size: 1.2rem;
+    color: #ff6b35;
+}
+
+.user-btn i:last-child {
+    font-size: 0.9rem;
+    transition: transform 0.3s ease;
+}
+
+.user-dropdown:hover .user-btn i:last-child {
+    transform: rotate(180deg);
+}
+
+/* Dropdown menu */
+.user-menu {
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+    min-width: 240px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: all 0.3s ease;
+    z-index: 100;
+    overflow: hidden;
+}
+
+.user-menu.active {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.user-menu a {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 1rem 1.5rem;
+    color: #2c3e50;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    font-weight: 500;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.user-menu a:last-child {
+    border-bottom: none;
+}
+
+.user-menu a:hover {
+    background: rgba(255, 107, 53, 0.05);
+    color: #ff6b35;
+    padding-left: 2rem;
+}
+
+.user-menu a i {
+    font-size: 1.2rem;
+    color: #ff6b35;
+}
+
+.user-menu a.logout-link:hover {
+    background: rgba(255, 107, 107, 0.05);
+    color: #ff4757;
+}
+
+.user-menu a.logout-link i {
+    color: #ff4757;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .auth-buttons {
+        gap: 1rem;
+    }
+
+    .user-btn span {
+        display: none;
+    }
+
+    .user-btn {
+        padding: 0.7rem 1rem;
+    }
+
+    .auth-buttons .trial {
+        padding: 0.7rem 1.2rem;
+        font-size: 0.9rem;
+    }
+
+    .auth-buttons .cart-badge {
+        width: 18px;
+        height: 18px;
+        font-size: 0.7rem;
+    }
+
+    .user-menu {
+        right: -20px;
+        min-width: 220px;
+    }
+}
+
+@media (max-width: 480px) {
+    .auth-buttons .cart-icon i {
+        font-size: 1.5rem;
+    }
+
+    .user-btn i:first-child {
+        font-size: 1.1rem;
+    }
+}
+
+/* css trái tym  */
+/* Trái tim bình thường */
+.filter-card-heart {
+    background: white;
+    color: #333;
+    /* ... css cũ ... */
+    transition: all 0.3s ease;
+}
+
+/* Trái tim đã like (Class active) */
+.filter-card-heart.active {
+    background-color: #ff4757 !important; /* Màu đỏ */
+    color: white !important;
+    border-color: #ff4757;
+}
+
+.filter-card-heart.active i {
+    color: white !important;
+}
